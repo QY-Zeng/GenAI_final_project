@@ -5734,14 +5734,14 @@ function bindInput(){
   host.addEventListener('wheel', e => { e.preventDefault(); cam.dist = clamp(cam.dist * (e.deltaY > 0 ? 1.1 : .91), 6, 21); }, { passive:false });
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    const k = (/^Key[A-Z]$/.test(e.code) ? e.code.slice(3).toLowerCase() : /^Digit\d$/.test(e.code) ? e.code.slice(5) : e.key.length === 1 ? e.key.toLowerCase() : e.key);
     const isArrow = k.indexOf('Arrow') === 0;
     if (!isArrow && (k.length !== 1 || !'zc'.includes(k))) return;
     if (isArrow){ if ((ui.shopOpen || ui.bagOpen || ui.logOpen)) return; e.preventDefault(); }
     if (modalOpen() || (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) return;
     keys[k] = true;
   });
-  window.addEventListener('keyup', e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; delete keys[k]; });
+  window.addEventListener('keyup', e => { const k = (/^Key[A-Z]$/.test(e.code) ? e.code.slice(3).toLowerCase() : /^Digit\d$/.test(e.code) ? e.code.slice(5) : e.key.length === 1 ? e.key.toLowerCase() : e.key); delete keys[k]; });
   window.addEventListener('blur', () => { for (const k in keys) delete keys[k]; });
 }
 function hoverUpdate(e){
@@ -6737,7 +6737,7 @@ function bindKeys(){
   document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    const k = (/^Key[A-Z]$/.test(e.code) ? e.code.slice(3).toLowerCase() : /^Digit\d$/.test(e.code) ? e.code.slice(5) : e.key.length === 1 ? e.key.toLowerCase() : e.key);
     const m = $('#modal'), open = !m.classList.contains('hidden'), talking = m.classList.contains('talk');
     if (open){
       if (k === 'Escape'){
